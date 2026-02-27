@@ -1,0 +1,52 @@
+[
+    {
+        "file_path": "assets/image1.jpg",
+        "label": "Real",
+        "difficulty": "Easy"
+    },
+    {
+        "file_path": "assets/image2.jpg",
+        "label": "Bot",
+        "difficulty": "Medium"
+    },
+    {
+        "file_path": "assets/image3.jpg",
+        "label": "Real",
+        "difficulty": "Hard"
+    },
+    {
+        "file_path": "assets/image4.jpg",
+        "label": "Bot",
+        "difficulty": "Easy"
+    },
+    {
+        "file_path": "assets/image5.jpg",
+        "label": "Real",
+        "difficulty": "Medium"
+    },
+    {
+        "file_path": "assets/image6.jpg",
+        "label": "Bot",
+        "difficulty": "Hard"
+    },
+    {
+        "file_path": "assets/image7.jpg",
+        "label": "Real",
+        "difficulty": "Easy"
+    },
+    {
+        "file_path": "assets/image8.jpg",
+        "label": "Bot",
+        "difficulty": "Medium"
+    },
+    {
+        "file_path": "assets/image9.jpg",
+        "label": "Real",
+        "difficulty": "Medium"
+    },
+    {
+        "file_path": "assets/image10.jpg",
+        "label": "Bot",
+        "difficulty": "Easy"
+    }
+]
