@@ -22,49 +22,45 @@ BOT_COLOR = "#00ff00"
 ERROR_COLOR = "#ff4444"
 SUCCESS_COLOR = "#00aa00"
 MIN_CLICK_INTERVAL = 0.5  # Minimum seconds between submissions to prevent cheating
+QUESTIONS_PER_GAME = 10   # How many images to randomly pick from the pool each game
 
 class ScoringSystem:
     """Handles dynamic scoring calculations."""
     
     def __init__(self):
         self.base_correct = 100
-        self.base_incorrect = -50
         self.streak_bonus = 50
         self.streak_threshold = 3
         
-    def calculate_score(self, is_correct, confidence, time_taken, streak):
+    def calculate_score(self, is_correct, time_taken, streak):
         """
-        Calculate score based on multiple factors.
-        
-        Args:
-            is_correct: Boolean indicating if the answer is correct
-            confidence: Float between 1.0 and 2.0 (confidence multiplier)
-            time_taken: Time in seconds to answer
-            streak: Current streak count
-        
-        Returns:
-            Integer score
+        Calculate score based on speed, accuracy, and streak.
+
+        Correct answer:
+          - Full 100 pts if answered in <=5s
+          - Linearly decays to 50 pts at 20s
+          - Decays further to 10 pts at 30s
+          - 0 pts after 30s
+        Wrong answer: always -50 pts, streak resets.
+        Streak bonus: +50 pts every 3 consecutive correct answers.
         """
-        if is_correct:
-            base = self.base_correct
-        else:
-            base = self.base_incorrect
-        
-        # Apply confidence multiplier
-        score = base * confidence
-        
-        # Apply speed multiplier (decay over time)
-        # After 30 seconds, player gets 50% of points. No points after 60 seconds.
-        if time_taken < 60:
-            speed_multiplier = max(0.5, 1 - (time_taken / 120))
-            score *= speed_multiplier
+        if not is_correct:
+            return -50
+
+        if time_taken <= 5:
+            score = 100
+        elif time_taken <= 20:
+            # 100 → 50 over 15 seconds
+            score = 100 - ((time_taken - 5) / 15) * 50
+        elif time_taken <= 30:
+            # 50 → 10 over 10 seconds
+            score = 50 - ((time_taken - 20) / 10) * 40
         else:
             score = 0
-        
-        # Apply streak bonus (every 3 correct answers)
-        if is_correct and streak > 0 and streak % self.streak_threshold == 0:
+
+        if streak > 0 and streak % self.streak_threshold == 0:
             score += self.streak_bonus
-        
+
         return int(score)
 
 
@@ -82,7 +78,8 @@ class BotOrNotApp(tk.Tk):
         self.streak = 0
         self.total_correct = 0
         self.total_questions = 0
-        self.image_metadata = []
+        self.all_images = []       # Full pool loaded from database.json
+        self.image_metadata = []   # Subset selected for current game
         self.current_image_index = 0
         self.current_image_path = None
         self.correct_label = None
@@ -106,15 +103,15 @@ class BotOrNotApp(tk.Tk):
         if os.path.exists(metadata_path):
             try:
                 with open(metadata_path, "r") as file:
-                    self.image_metadata = json.load(file)
-                if not self.image_metadata:
-                    self.image_metadata = self.generate_sample_metadata()
+                    self.all_images = json.load(file)
+                if not self.all_images:
+                    self.all_images = self.generate_sample_metadata()
             except Exception as e:
                 messagebox.showerror("Error", f"Failed to load metadata: {e}")
-                self.image_metadata = self.generate_sample_metadata()
+                self.all_images = self.generate_sample_metadata()
         else:
             # Create sample metadata if file doesn't exist
-            self.image_metadata = self.generate_sample_metadata()
+            self.all_images = self.generate_sample_metadata()
             self.save_metadata()
     
     def generate_sample_metadata(self):
@@ -135,7 +132,7 @@ class BotOrNotApp(tk.Tk):
     def save_metadata(self):
         """Save metadata to database.json"""
         with open("database.json", "w") as file:
-            json.dump(self.image_metadata, file, indent=2)
+            json.dump(self.all_images, file, indent=2)
     
     def load_assets(self):
         """Scan assets folder and load image metadata."""
@@ -145,9 +142,9 @@ class BotOrNotApp(tk.Tk):
             if image_files:
                 # Images found in assets folder
                 # Use metadata from database.json if available
-                if self.image_metadata:
-                    # Filter metadata to only include files that exist in assets
-                    self.image_metadata = [m for m in self.image_metadata if os.path.exists(m.get("file_path", ""))]
+                if self.all_images:
+                    # Filter master pool to only include files that exist in assets
+                    self.all_images = [m for m in self.all_images if os.path.exists(m.get("file_path", ""))]
     
     def show_start_screen(self):
         """Display the start screen with title and name entry."""
@@ -218,23 +215,36 @@ class BotOrNotApp(tk.Tk):
         if not name:
             messagebox.showwarning("Invalid Input", "Please enter your name!")
             return
+
+        leaderboard = self.load_leaderboard()
+        existing_scores = {n: s for n, s in leaderboard}
+
+        if name in existing_scores:
+            # Returning player — confirm they want to continue
+            best = existing_scores[name]
+            proceed = messagebox.askyesno(
+                "Welcome Back!",
+                f"Welcome back, {name}!\nYour personal best: {best} pts.\nPlay to beat it?"
+            )
+            if not proceed:
+                return
         
         self.player_name = name
         self.score = 0
         self.streak = 0
         self.total_correct = 0
-        self.total_questions = len(self.image_metadata)
         self.current_image_index = 0
         self.game_results = []
+        self.selected_answer = None
         
-        if self.total_questions == 0:
+        if not self.all_images:
             messagebox.showerror("Error", "No images found. Please add images to the 'assets' folder.")
             return
         
-        # Shuffle images for variety
-        shuffled_indices = list(range(self.total_questions))
-        random.shuffle(shuffled_indices)
-        self.image_metadata = [self.image_metadata[i] for i in shuffled_indices]
+        # Randomly pick a fresh subset from the full pool each game
+        k = min(QUESTIONS_PER_GAME, len(self.all_images))
+        self.image_metadata = random.sample(self.all_images, k)
+        self.total_questions = len(self.image_metadata)
         
         self.show_game_screen()
     
@@ -253,10 +263,11 @@ class BotOrNotApp(tk.Tk):
         
         # Track time for speed multiplier
         self.start_time = time.time()
+        self.selected_answer = None
         
         # Header with progress and score
         header_frame = tk.Frame(self, bg=DARK_THEME_BG)
-        header_frame.pack(fill=tk.X, padx=20, pady=10)
+        header_frame.pack(fill=tk.X, padx=20, pady=5)
         
         progress_label = tk.Label(
             header_frame,
@@ -278,13 +289,13 @@ class BotOrNotApp(tk.Tk):
         
         # Image display
         image_frame = tk.Frame(self, bg=DARK_THEME_BG)
-        image_frame.pack(pady=20, expand=True)
+        image_frame.pack(pady=8)
         
         if os.path.exists(self.current_image_path):
             try:
                 # Load and scale image
                 img = Image.open(self.current_image_path)
-                img.thumbnail((600, 400), Image.Resampling.LANCZOS)
+                img.thumbnail((560, 300), Image.Resampling.LANCZOS)
                 photo = ImageTk.PhotoImage(img)
                 
                 image_label = tk.Label(image_frame, image=photo, bg=DARK_THEME_BG)
@@ -298,7 +309,7 @@ class BotOrNotApp(tk.Tk):
                     bg=DARK_THEME_BG,
                     fg=ERROR_COLOR
                 )
-                error_label.pack(pady=50)
+                error_label.pack(pady=20)
         else:
             # Placeholder if image doesn't exist
             placeholder_label = tk.Label(
@@ -308,89 +319,90 @@ class BotOrNotApp(tk.Tk):
                 bg="#333333",
                 fg="#888888",
                 width=40,
-                height=15
+                height=10
             )
             placeholder_label.pack()
         
         # Confidence slider
-        slider_frame = tk.Frame(self, bg=DARK_THEME_BG)
-        slider_frame.pack(pady=20)
-        
-        slider_label = tk.Label(
-            slider_frame,
-            text="Confidence Level:",
-            font=("Arial", 12),
-            bg=DARK_THEME_BG,
-            fg=DARK_THEME_FG
-        )
-        slider_label.pack()
-        
-        self.confidence_slider = tk.Scale(
-            slider_frame,
-            from_=1.0,
-            to=2.0,
-            orient=tk.HORIZONTAL,
-            length=300,
-            bg="#333333",
-            fg=DARK_THEME_FG,
-            troughcolor="#444444",
-            resolution=0.1
-        )
-        self.confidence_slider.set(1.0)
-        self.confidence_slider.pack()
-        
-        confidence_display = tk.Label(
-            slider_frame,
-            text="1.0x (Not Sure) ← → 2.0x (Very Sure)",
-            font=("Arial", 10),
-            bg=DARK_THEME_BG,
-            fg="#aaaaaa"
-        )
-        confidence_display.pack()
-        
-        # Buttons for Real and Bot
+        # (removed — scoring is now based on speed, accuracy, and streak)
+
+        # REAL / BOT selection buttons
         button_frame = tk.Frame(self, bg=DARK_THEME_BG)
-        button_frame.pack(pady=20)
-        
-        real_button = tk.Button(
+        button_frame.pack(pady=6)
+
+        self.real_button = tk.Button(
             button_frame,
             text="REAL",
-            font=("Arial", 14, "bold"),
+            font=("Arial", 13, "bold"),
             bg=REAL_COLOR,
             fg=DARK_THEME_FG,
-            command=lambda: self.submit_answer("Real"),
+            command=lambda: self.select_answer("Real"),
             activebackground="#0055aa",
-            padx=20,
-            pady=10,
-            width=12
+            padx=16,
+            pady=8,
+            width=12,
+            relief=tk.RAISED,
+            bd=3
         )
-        real_button.pack(side=tk.LEFT, padx=20)
-        
-        bot_button = tk.Button(
+        self.real_button.pack(side=tk.LEFT, padx=16)
+
+        self.bot_button = tk.Button(
             button_frame,
             text="BOT",
-            font=("Arial", 14, "bold"),
+            font=("Arial", 13, "bold"),
             bg=BOT_COLOR,
             fg="#000000",
-            command=lambda: self.submit_answer("Bot"),
+            command=lambda: self.select_answer("Bot"),
             activebackground="#00cc00",
-            padx=20,
-            pady=10,
-            width=12
+            padx=16,
+            pady=8,
+            width=12,
+            relief=tk.RAISED,
+            bd=3
         )
-        bot_button.pack(side=tk.LEFT, padx=20)
+        self.bot_button.pack(side=tk.LEFT, padx=16)
+
+        # Submit button — disabled until a choice is made
+        self.submit_button = tk.Button(
+            self,
+            text="Submit",
+            font=("Arial", 13, "bold"),
+            bg="#555555",
+            fg="#aaaaaa",
+            state=tk.DISABLED,
+            command=self.submit_answer,
+            padx=24,
+            pady=8,
+            width=14
+        )
+        self.submit_button.pack(pady=6)
     
-    def submit_answer(self, player_choice):
+    def select_answer(self, choice):
+        """Highlight the selected REAL/BOT button and enable Submit."""
+        self.selected_answer = choice
+        if choice == "Real":
+            self.real_button.config(relief=tk.SUNKEN, bd=5)
+            self.bot_button.config(relief=tk.RAISED, bd=3)
+        else:
+            self.bot_button.config(relief=tk.SUNKEN, bd=5)
+            self.real_button.config(relief=tk.RAISED, bd=3)
+        self.submit_button.config(state=tk.NORMAL, bg="#ffffff", fg="#000000")
+
+    def submit_answer(self):
         """Process the player's answer."""
+        player_choice = self.selected_answer
+        if not player_choice:
+            return
+
         current_time = time.time()
-        
+
         # Cheat detection: prevent too-fast clicks
         if current_time - self.last_submission_time < MIN_CLICK_INTERVAL:
             messagebox.showwarning("Too Fast!", "Please wait a moment before submitting again.")
             return
-        
+
         self.last_submission_time = current_time
-        
+
         # Calculate time taken
         time_taken = current_time - self.start_time
         
@@ -405,10 +417,10 @@ class BotOrNotApp(tk.Tk):
             self.streak = 0
         
         # Get confidence multiplier
-        confidence = self.confidence_slider.get()
-        
+        # confidence = self.confidence_slider.get()  # removed
+
         # Calculate score
-        points = self.scoring.calculate_score(is_correct, confidence, time_taken, self.streak)
+        points = self.scoring.calculate_score(is_correct, time_taken, self.streak)
         self.score += points
         
         # Store result
@@ -417,7 +429,6 @@ class BotOrNotApp(tk.Tk):
             "correct_answer": self.correct_label,
             "player_answer": player_choice,
             "is_correct": is_correct,
-            "confidence": confidence,
             "time_taken": time_taken,
             "points_earned": points
         })
@@ -503,25 +514,25 @@ class BotOrNotApp(tk.Tk):
         end_label = tk.Label(
             self,
             text="Game Over!",
-            font=("Arial", 36, "bold"),
+            font=("Arial", 32, "bold"),
             bg=DARK_THEME_BG,
             fg=DARK_THEME_FG
         )
-        end_label.pack(pady=20)
+        end_label.pack(pady=10)
         
         # Player name
         name_label = tk.Label(
             self,
             text=f"Player: {self.player_name}",
-            font=("Arial", 16),
+            font=("Arial", 14),
             bg=DARK_THEME_BG,
             fg="#aaaaaa"
         )
-        name_label.pack(pady=10)
+        name_label.pack(pady=4)
         
         # Results frame
         results_frame = tk.Frame(self, bg="#333333")
-        results_frame.pack(pady=20, padx=40, fill=tk.BOTH, expand=True)
+        results_frame.pack(pady=10, padx=40, fill=tk.X)
         
         # Score
         score_label = tk.Label(
@@ -531,7 +542,7 @@ class BotOrNotApp(tk.Tk):
             bg="#333333",
             fg=REAL_COLOR
         )
-        score_label.pack(pady=15)
+        score_label.pack(pady=10)
         
         # Accuracy
         accuracy_label = tk.Label(
@@ -541,7 +552,7 @@ class BotOrNotApp(tk.Tk):
             bg="#333333",
             fg=BOT_COLOR
         )
-        accuracy_label.pack(pady=10)
+        accuracy_label.pack(pady=6)
         
         # Leaderboard
         self.save_score_to_leaderboard()
@@ -554,28 +565,28 @@ class BotOrNotApp(tk.Tk):
             bg="#333333",
             fg=DARK_THEME_FG
         )
-        leaderboard_label.pack(pady=15)
+        leaderboard_label.pack(pady=8)
         
         leaderboard_text = tk.Text(
             results_frame,
-            height=8,
+            height=6,
             width=40,
             bg="#1e1e1e",
             fg=DARK_THEME_FG,
             font=("Arial", 11),
             state=tk.DISABLED
         )
-        leaderboard_text.pack(pady=10)
+        leaderboard_text.pack(pady=6)
         
         # Populate leaderboard
         leaderboard_text.config(state=tk.NORMAL)
         for i, (name, score) in enumerate(leaderboard[:10], 1):
             leaderboard_text.insert(tk.END, f"{i}. {name}: {score}\n")
         leaderboard_text.config(state=tk.DISABLED)
-        
-        # Buttons
-        button_frame = tk.Frame(self, bg=DARK_THEME_BG)
-        button_frame.pack(pady=20)
+
+        # Buttons inside results frame so they're always visible
+        button_frame = tk.Frame(results_frame, bg="#333333")
+        button_frame.pack(pady=12)
         
         play_again_button = tk.Button(
             button_frame,
@@ -602,30 +613,39 @@ class BotOrNotApp(tk.Tk):
         exit_button.pack(side=tk.LEFT, padx=10)
     
     def save_score_to_leaderboard(self):
-        """Save the player's score to the leaderboard CSV."""
+        """Save the player's score to the leaderboard CSV (one entry per username, personal best)."""
         leaderboard = self.load_leaderboard()
-        leaderboard.append((self.player_name, self.score))
-        leaderboard.sort(key=lambda x: x[1], reverse=True)
-        
-        # Save to CSV
+        scores = {n: s for n, s in leaderboard}
+
+        # Only update if this is a new best (or first time)
+        if self.score > scores.get(self.player_name, -1):
+            scores[self.player_name] = self.score
+
+        sorted_scores = sorted(scores.items(), key=lambda x: x[1], reverse=True)
+
         with open("leaderboard.csv", "w") as file:
             file.write("Name,Score\n")
-            for name, score in leaderboard:
+            for name, score in sorted_scores:
                 file.write(f"{name},{score}\n")
     
     def load_leaderboard(self):
-        """Load the leaderboard from CSV."""
-        leaderboard = []
+        """Load the leaderboard from CSV, one entry per unique username."""
+        scores = {}
         if os.path.exists("leaderboard.csv"):
             try:
                 with open("leaderboard.csv", "r") as file:
                     lines = file.readlines()[1:]  # Skip header
                     for line in lines:
-                        name, score = line.strip().split(",")
-                        leaderboard.append((name, int(score)))
+                        parts = line.strip().split(",")
+                        if len(parts) >= 2:
+                            name = ",".join(parts[:-1])  # handle commas in names
+                            score = int(parts[-1])
+                            # Keep only the best score per username
+                            if name not in scores or score > scores[name]:
+                                scores[name] = score
             except Exception as e:
                 print(f"Error loading leaderboard: {e}")
-        return leaderboard
+        return sorted(scores.items(), key=lambda x: x[1], reverse=True)
     
     def reset_game(self):
         """Reset the game state and return to start screen."""

@@ -1,52 +1,662 @@
 [
-    {
-        "file_path": "assets/image1.jpg",
-        "label": "Real",
-        "difficulty": "Easy"
-    },
-    {
-        "file_path": "assets/image2.jpg",
-        "label": "Bot",
-        "difficulty": "Medium"
-    },
-    {
-        "file_path": "assets/image3.jpg",
-        "label": "Real",
-        "difficulty": "Hard"
-    },
-    {
-        "file_path": "assets/image4.jpg",
-        "label": "Bot",
-        "difficulty": "Easy"
-    },
-    {
-        "file_path": "assets/image5.jpg",
-        "label": "Real",
-        "difficulty": "Medium"
-    },
-    {
-        "file_path": "assets/image6.jpg",
-        "label": "Bot",
-        "difficulty": "Hard"
-    },
-    {
-        "file_path": "assets/image7.jpg",
-        "label": "Real",
-        "difficulty": "Easy"
-    },
-    {
-        "file_path": "assets/image8.jpg",
-        "label": "Bot",
-        "difficulty": "Medium"
-    },
-    {
-        "file_path": "assets/image9.jpg",
-        "label": "Real",
-        "difficulty": "Medium"
-    },
-    {
-        "file_path": "assets/image10.jpg",
-        "label": "Bot",
-        "difficulty": "Easy"
-    }
+  {
+    "file_path": "assets/image1.jpg",
+    "label": "Real",
+    "difficulty": "Hard"
+  },
+  {
+    "file_path": "assets/image2.jpg",
+    "label": "Real",
+    "difficulty": "Medium"
+  },
+  {
+    "file_path": "assets/image3.jpg",
+    "label": "Real",
+    "difficulty": "Easy"
+  },
+  {
+    "file_path": "assets/image4.jpg",
+    "label": "Real",
+    "difficulty": "Medium"
+  },
+  {
+    "file_path": "assets/image5.jpg",
+    "label": "Real",
+    "difficulty": "Hard"
+  },
+  {
+    "file_path": "assets/image6.jpg",
+    "label": "Real",
+    "difficulty": "Easy"
+  },
+  {
+    "file_path": "assets/image7.jpg",
+    "label": "Real",
+    "difficulty": "Medium"
+  },
+  {
+    "file_path": "assets/image8.jpg",
+    "label": "Real",
+    "difficulty": "Hard"
+  },
+  {
+    "file_path": "assets/image9.jpg",
+    "label": "Real",
+    "difficulty": "Easy"
+  },
+  {
+    "file_path": "assets/image10.jpg",
+    "label": "Real",
+    "difficulty": "Medium"
+  },
+  {
+    "file_path": "assets/image11.jpg",
+    "label": "Real",
+    "difficulty": "Hard"
+  },
+  {
+    "file_path": "assets/image12.jpg",
+    "label": "Real",
+    "difficulty": "Easy"
+  },
+  {
+    "file_path": "assets/image13.jpg",
+    "label": "Real",
+    "difficulty": "Medium"
+  },
+  {
+    "file_path": "assets/image14.jpg",
+    "label": "Real",
+    "difficulty": "Hard"
+  },
+  {
+    "file_path": "assets/image15.jpg",
+    "label": "Real",
+    "difficulty": "Easy"
+  },
+  {
+    "file_path": "assets/image16.jpg",
+    "label": "Real",
+    "difficulty": "Medium"
+  },
+  {
+    "file_path": "assets/image17.jpg",
+    "label": "Real",
+    "difficulty": "Hard"
+  },
+  {
+    "file_path": "assets/image18.jpg",
+    "label": "Real",
+    "difficulty": "Easy"
+  },
+  {
+    "file_path": "assets/image19.jpg",
+    "label": "Real",
+    "difficulty": "Medium"
+  },
+  {
+    "file_path": "assets/image20.jpg",
+    "label": "Real",
+    "difficulty": "Hard"
+  },
+  {
+    "file_path": "assets/image21.jpg",
+    "label": "Real",
+    "difficulty": "Easy"
+  },
+  {
+    "file_path": "assets/image22.jpg",
+    "label": "Real",
+    "difficulty": "Medium"
+  },
+  {
+    "file_path": "assets/image23.jpg",
+    "label": "Real",
+    "difficulty": "Hard"
+  },
+  {
+    "file_path": "assets/image24.jpg",
+    "label": "Real",
+    "difficulty": "Easy"
+  },
+  {
+    "file_path": "assets/image25.jpg",
+    "label": "Real",
+    "difficulty": "Medium"
+  },
+  {
+    "file_path": "assets/image26.jpg",
+    "label": "Real",
+    "difficulty": "Hard"
+  },
+  {
+    "file_path": "assets/image27.jpg",
+    "label": "Real",
+    "difficulty": "Medium"
+  },
+  {
+    "file_path": "assets/image28.jpg",
+    "label": "Real",
+    "difficulty": "Hard"
+  },
+  {
+    "file_path": "assets/image29.jpg",
+    "label": "Real",
+    "difficulty": "Easy"
+  },
+  {
+    "file_path": "assets/image30.jpg",
+    "label": "Real",
+    "difficulty": "Easy"
+  },
+  {
+    "file_path": "assets/image31.jpg",
+    "label": "Real",
+    "difficulty": "Medium"
+  },
+  {
+    "file_path": "assets/image32.jpg",
+    "label": "Real",
+    "difficulty": "Hard"
+  },
+  {
+    "file_path": "assets/image33.jpg",
+    "label": "Real",
+    "difficulty": "Easy"
+  },
+  {
+    "file_path": "assets/image34.jpg",
+    "label": "Real",
+    "difficulty": "Medium"
+  },
+  {
+    "file_path": "assets/image35.jpg",
+    "label": "Real",
+    "difficulty": "Hard"
+  },
+  {
+    "file_path": "assets/image36.jpg",
+    "label": "Real",
+    "difficulty": "Easy"
+  },
+  {
+    "file_path": "assets/image37.jpg",
+    "label": "Real",
+    "difficulty": "Medium"
+  },
+  {
+    "file_path": "assets/image38.jpg",
+    "label": "Real",
+    "difficulty": "Hard"
+  },
+  {
+    "file_path": "assets/image39.jpg",
+    "label": "Real",
+    "difficulty": "Easy"
+  },
+  {
+    "file_path": "assets/image40.jpg",
+    "label": "Real",
+    "difficulty": "Medium"
+  },
+  {
+    "file_path": "assets/image41.jpg",
+    "label": "Real",
+    "difficulty": "Hard"
+  },
+  {
+    "file_path": "assets/image42.jpg",
+    "label": "Real",
+    "difficulty": "Easy"
+  },
+  {
+    "file_path": "assets/image43.jpg",
+    "label": "Real",
+    "difficulty": "Medium"
+  },
+  {
+    "file_path": "assets/image44.jpg",
+    "label": "Real",
+    "difficulty": "Hard"
+  },
+  {
+    "file_path": "assets/image45.jpg",
+    "label": "Real",
+    "difficulty": "Easy"
+  },
+  {
+    "file_path": "assets/image46.jpg",
+    "label": "Real",
+    "difficulty": "Medium"
+  },
+  {
+    "file_path": "assets/image47.jpg",
+    "label": "Real",
+    "difficulty": "Hard"
+  },
+  {
+    "file_path": "assets/image48.jpg",
+    "label": "Real",
+    "difficulty": "Easy"
+  },
+  {
+    "file_path": "assets/image49.jpg",
+    "label": "Real",
+    "difficulty": "Medium"
+  },
+  {
+    "file_path": "assets/image50.jpg",
+    "label": "Real",
+    "difficulty": "Hard"
+  },
+  {
+    "file_path": "assets/image51.jpg",
+    "label": "Real",
+    "difficulty": "Easy"
+  },
+  {
+    "file_path": "assets/image52.jpg",
+    "label": "Real",
+    "difficulty": "Easy"
+  },
+  {
+    "file_path": "assets/image53.jpg",
+    "label": "Real",
+    "difficulty": "Medium"
+  },
+  {
+    "file_path": "assets/image54.jpg",
+    "label": "Real",
+    "difficulty": "Easy"
+  },
+  {
+    "file_path": "assets/image55.jpg",
+    "label": "Real",
+    "difficulty": "Hard"
+  },
+  {
+    "file_path": "assets/image56.jpg",
+    "label": "Real",
+    "difficulty": "Medium"
+  },
+  {
+    "file_path": "assets/image57.jpg",
+    "label": "Real",
+    "difficulty": "Easy"
+  },
+  {
+    "file_path": "assets/image58.jpg",
+    "label": "Real",
+    "difficulty": "Hard"
+  },
+  {
+    "file_path": "assets/image59.jpg",
+    "label": "Real",
+    "difficulty": "Medium"
+  },
+  {
+    "file_path": "assets/image60.jpg",
+    "label": "Real",
+    "difficulty": "Easy"
+  },
+  {
+    "file_path": "assets/image61.jpg",
+    "label": "Real",
+    "difficulty": "Medium"
+  },
+  {
+    "file_path": "assets/image62.jpg",
+    "label": "Real",
+    "difficulty": "Easy"
+  },
+  {
+    "file_path": "assets/image63.jpg",
+    "label": "Real",
+    "difficulty": "Hard"
+  },
+  {
+    "file_path": "assets/image64.jpg",
+    "label": "Real",
+    "difficulty": "Medium"
+  },
+  {
+    "file_path": "assets/image65.jpg",
+    "label": "Real",
+    "difficulty": "Easy"
+  },
+  {
+    "file_path": "assets/image66.jpg",
+    "label": "Real",
+    "difficulty": "Medium"
+  },
+  {
+    "file_path": "assets/image67.jpg",
+    "label": "Real",
+    "difficulty": "Hard"
+  },
+  {
+    "file_path": "assets/image68.jpg",
+    "label": "Real",
+    "difficulty": "Easy"
+  },
+  {
+    "file_path": "assets/image69.jpg",
+    "label": "Real",
+    "difficulty": "Medium"
+  },
+  {
+    "file_path": "assets/image70.jpg",
+    "label": "Real",
+    "difficulty": "Hard"
+  },
+  {
+    "file_path": "assets/image71.jpg",
+    "label": "Real",
+    "difficulty": "Easy"
+  },
+  {
+    "file_path": "assets/image87.jpg",
+    "label": "Bot",
+    "difficulty": "Hard"
+  },
+  {
+    "file_path": "assets/image88.jpg",
+    "label": "Bot",
+    "difficulty": "Hard"
+  },
+  {
+    "file_path": "assets/image89.jpg",
+    "label": "Bot",
+    "difficulty": "Medium"
+  },
+  {
+    "file_path": "assets/image90.jpg",
+    "label": "Bot",
+    "difficulty": "Medium"
+  },
+  {
+    "file_path": "assets/image91.jpg",
+    "label": "Bot",
+    "difficulty": "Easy"
+  },
+  {
+    "file_path": "assets/image92.jpg",
+    "label": "Bot",
+    "difficulty": "Hard"
+  },
+  {
+    "file_path": "assets/image93.jpg",
+    "label": "Bot",
+    "difficulty": "Hard"
+  },
+  {
+    "file_path": "assets/image94.jpg",
+    "label": "Bot",
+    "difficulty": "Medium"
+  },
+  {
+    "file_path": "assets/image95.jpg",
+    "label": "Bot",
+    "difficulty": "Easy"
+  },
+  {
+    "file_path": "assets/image96.jpg",
+    "label": "Bot",
+    "difficulty": "Easy"
+  },
+  {
+    "file_path": "assets/image97.jpg",
+    "label": "Bot",
+    "difficulty": "Hard"
+  },
+  {
+    "file_path": "assets/image98.jpg",
+    "label": "Bot",
+    "difficulty": "Medium"
+  },
+  {
+    "file_path": "assets/image99.jpg",
+    "label": "Bot",
+    "difficulty": "Hard"
+  },
+  {
+    "file_path": "assets/image100.jpg",
+    "label": "Bot",
+    "difficulty": "Easy"
+  },
+  {
+    "file_path": "assets/image101.jpg",
+    "label": "Bot",
+    "difficulty": "Medium"
+  },
+  {
+    "file_path": "assets/image102.jpg",
+    "label": "Bot",
+    "difficulty": "Hard"
+  },
+  {
+    "file_path": "assets/image103.jpg",
+    "label": "Bot",
+    "difficulty": "Hard"
+  },
+  {
+    "file_path": "assets/image104.jpg",
+    "label": "Bot",
+    "difficulty": "Easy"
+  },
+  {
+    "file_path": "assets/image105.jpg",
+    "label": "Bot",
+    "difficulty": "Medium"
+  },
+  {
+    "file_path": "assets/image106.jpg",
+    "label": "Bot",
+    "difficulty": "Hard"
+  },
+  {
+    "file_path": "assets/image107.jpg",
+    "label": "Bot",
+    "difficulty": "Easy"
+  },
+  {
+    "file_path": "assets/image108.jpg",
+    "label": "Bot",
+    "difficulty": "Medium"
+  },
+  {
+    "file_path": "assets/image109.jpg",
+    "label": "Bot",
+    "difficulty": "Hard"
+  },
+  {
+    "file_path": "assets/image110.jpg",
+    "label": "Bot",
+    "difficulty": "Easy"
+  },
+  {
+    "file_path": "assets/image111.jpg",
+    "label": "Bot",
+    "difficulty": "Hard"
+  },
+  {
+    "file_path": "assets/image112.jpg",
+    "label": "Bot",
+    "difficulty": "Medium"
+  },
+  {
+    "file_path": "assets/image113.jpg",
+    "label": "Bot",
+    "difficulty": "Easy"
+  },
+  {
+    "file_path": "assets/image114.jpg",
+    "label": "Bot",
+    "difficulty": "Hard"
+  },
+  {
+    "file_path": "assets/image115.jpg",
+    "label": "Bot",
+    "difficulty": "Medium"
+  },
+  {
+    "file_path": "assets/image116.jpg",
+    "label": "Bot",
+    "difficulty": "Easy"
+  },
+  {
+    "file_path": "assets/image117.jpg",
+    "label": "Bot",
+    "difficulty": "Hard"
+  },
+  {
+    "file_path": "assets/image118.jpg",
+    "label": "Bot",
+    "difficulty": "Medium"
+  },
+  {
+    "file_path": "assets/image119.jpg",
+    "label": "Bot",
+    "difficulty": "Hard"
+  },
+  {
+    "file_path": "assets/image120.jpg",
+    "label": "Bot",
+    "difficulty": "Easy"
+  },
+  {
+    "file_path": "assets/image121.jpg",
+    "label": "Bot",
+    "difficulty": "Medium"
+  },
+  {
+    "file_path": "assets/image122.jpg",
+    "label": "Bot",
+    "difficulty": "Easy"
+  },
+  {
+    "file_path": "assets/image123.jpg",
+    "label": "Bot",
+    "difficulty": "Hard"
+  },
+  {
+    "file_path": "assets/image124.jpg",
+    "label": "Bot",
+    "difficulty": "Medium"
+  },
+  {
+    "file_path": "assets/image125.jpg",
+    "label": "Bot",
+    "difficulty": "Hard"
+  },
+  {
+    "file_path": "assets/image126.jpg",
+    "label": "Bot",
+    "difficulty": "Easy"
+  },
+  {
+    "file_path": "assets/image127.jpg",
+    "label": "Bot",
+    "difficulty": "Hard"
+  },
+  {
+    "file_path": "assets/image128.jpg",
+    "label": "Bot",
+    "difficulty": "Medium"
+  },
+  {
+    "file_path": "assets/image129.jpg",
+    "label": "Bot",
+    "difficulty": "Easy"
+  },
+  {
+    "file_path": "assets/image130.jpg",
+    "label": "Bot",
+    "difficulty": "Hard"
+  },
+  {
+    "file_path": "assets/image131.jpg",
+    "label": "Bot",
+    "difficulty": "Medium"
+  },
+  {
+    "file_path": "assets/image132.jpg",
+    "label": "Bot",
+    "difficulty": "Hard"
+  },
+  {
+    "file_path": "assets/image133.jpg",
+    "label": "Bot",
+    "difficulty": "Easy"
+  },
+  {
+    "file_path": "assets/image134.jpg",
+    "label": "Bot",
+    "difficulty": "Medium"
+  },
+  {
+    "file_path": "assets/image135.jpg",
+    "label": "Bot",
+    "difficulty": "Hard"
+  },
+  {
+    "file_path": "assets/image136.jpg",
+    "label": "Bot",
+    "difficulty": "Easy"
+  },
+  {
+    "file_path": "assets/image137.jpg",
+    "label": "Bot",
+    "difficulty": "Hard"
+  },
+  {
+    "file_path": "assets/image138.jpg",
+    "label": "Bot",
+    "difficulty": "Medium"
+  },
+  {
+    "file_path": "assets/image139.jpg",
+    "label": "Bot",
+    "difficulty": "Easy"
+  },
+  {
+    "file_path": "assets/image140.jpg",
+    "label": "Bot",
+    "difficulty": "Hard"
+  },
+  {
+    "file_path": "assets/image141.jpg",
+    "label": "Bot",
+    "difficulty": "Medium"
+  },
+  {
+    "file_path": "assets/image142.jpg",
+    "label": "Bot",
+    "difficulty": "Hard"
+  },
+  {
+    "file_path": "assets/image143.jpg",
+    "label": "Bot",
+    "difficulty": "Easy"
+  },
+  {
+    "file_path": "assets/image144.jpg",
+    "label": "Bot",
+    "difficulty": "Medium"
+  },
+  {
+    "file_path": "assets/image145.jpg",
+    "label": "Bot",
+    "difficulty": "Easy"
+  },
+  {
+    "file_path": "assets/image146.jpg",
+    "label": "Bot",
+    "difficulty": "Hard"
+  },
+  {
+    "file_path": "assets/image147.jpg",
+    "label": "Bot",
+    "difficulty": "Hard"
+  }
 ]

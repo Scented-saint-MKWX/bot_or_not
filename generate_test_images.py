@@ -86,4 +86,4 @@ def create_test_images(num_images=10, output_dir="assets"):
     print("You can now run: python main.py")
 
 if __name__ == "__main__":
-    create_test_images(10)
+    create_test_images(20)
