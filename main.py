@@ -198,14 +198,17 @@ class BotOrNotApp(tk.Tk):
         start_button = tk.Button(
             self, 
             text="Start Game", 
-            font=("Arial", 16, "bold"), 
-            bg=REAL_COLOR, 
-            fg=DARK_THEME_FG,
             command=self.start_game,
-            activebackground="#0055aa",
-            activeforeground=DARK_THEME_FG,
-            padx=20,
-            pady=10
+            font=("Helvetica", 14, "bold"),    # Helvetica/Segoe UI feels cleaner than Arial
+            bg="#38BDF8",                      # Brighter, modern accent color
+            fg="#0F172A",                      # Dark text on bright background for contrast
+            activebackground="#7DD3FC",        # Lighter shade when clicked
+            activeforeground="#0F172A",
+            bd=0,                              # Remove the border entirely
+            relief=tk.FLAT,                    # Flat design
+            padx=40,                           # Wide horizontal padding for a "pill" feel
+            pady=15,                           # Vertical padding
+            cursor="hand2"
         )
         start_button.pack(pady=20)
     
@@ -333,16 +336,20 @@ class BotOrNotApp(tk.Tk):
         self.real_button = tk.Button(
             button_frame,
             text="REAL",
-            font=("Arial", 13, "bold"),
-            bg=REAL_COLOR,
-            fg=DARK_THEME_FG,
+            font=("Helvetica", 12, "bold"), # Modern font
+            bg="#1e1e1e",                   # Dark background to match theme
+            fg=REAL_COLOR,                  # Blue text color
             command=lambda: self.select_answer("Real"),
-            activebackground="#0055aa",
-            padx=16,
-            pady=8,
+            activebackground=REAL_COLOR,    # Solid blue when clicked
+            activeforeground=DARK_THEME_FG,
+            bd=0,                           # Remove 3D border
+            highlightthickness=2,           # Create a flat border instead
+            highlightbackground=REAL_COLOR, # Color of the flat border
+            padx=20,
+            pady=10,
             width=12,
-            relief=tk.RAISED,
-            bd=3
+            cursor="hand2",                 # Modern pointer cursor
+            relief=tk.FLAT        
         )
         self.real_button.pack(side=tk.LEFT, padx=16)
 
@@ -590,25 +597,29 @@ class BotOrNotApp(tk.Tk):
         
         play_again_button = tk.Button(
             button_frame,
-            text="Play Again",
-            font=("Arial", 14, "bold"),
+            text="PLAY AGAIN",
+            font=("Arial", 12, "bold"),
             bg=REAL_COLOR,
             fg=DARK_THEME_FG,
-            command=self.reset_game,
-            padx=15,
-            pady=8
+            activebackground="#27ae60", # Prevents the grey flash on click
+            relief="flat",               # Removes the old-school 3D border
+            padx=20,
+            pady=10,
+            command=self.reset_game        
         )
         play_again_button.pack(side=tk.LEFT, padx=10)
         
         exit_button = tk.Button(
-            button_frame,
-            text="Exit",
-            font=("Arial", 14, "bold"),
-            bg=ERROR_COLOR,
-            fg=DARK_THEME_FG,
-            command=self.quit,
-            padx=15,
-            pady=8
+        button_frame,
+        text="EXIT",
+        font=("Arial", 12, "bold"),
+        bg=ERROR_COLOR,
+        fg=DARK_THEME_FG,
+        activebackground="#c0392b",
+        relief="flat",
+        padx=20,
+        pady=10,
+        command=self.quit        
         )
         exit_button.pack(side=tk.LEFT, padx=10)
     
