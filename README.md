@@ -1,215 +1,159 @@
-# Bot or Not
+# Bot or Not - Updated Game Guide
 
 An image-based intuition game for live events where players decide if images are "Real" (Human-made/Photographed) or "Bot" (AI-generated).
 
-## Features
+## What's New
 
-### Dynamic Scoring System
-- **Base Score**: +100 points for correct, -50 points for incorrect
-- **Confidence Multiplier**: 1.0x (Not Sure) to 2.0x (Very Sure)
-  - A correct answer at 2.0x confidence = 200 points
-  - An incorrect answer at 2.0x confidence = -100 points
-- **Streak Bonus**: Every 3 consecutive correct answers adds +50 bonus points
-- **Speed Multiplier**: Points decay over time
-  - Full points up to 30 seconds
-  - Partial points between 30-60 seconds
-  - Zero points after 60 seconds
-- **Cheat Detection**: Prevents submitting answers too quickly (<0.5 seconds)
+### 12-Round Game System
+- **Fixed 12 rounds** instead of variable number of questions
+- **Each round has higher risk/reward** - confidence matters more in later rounds
+- **Simpler scoring formula**: `Confidence × 2 × Round Number`
 
-### Game Features
-- **Start Screen**: Event branding with player name entry
-- **Game Loop**: 
-  - Display image
-  - Confidence slider adjustment
-  - Real/Bot button selection
-  - Instant visual feedback (Green/Red glow)
-  - Auto-advance to next question
-- **End Screen**: 
-  - Final score display
-  - Accuracy percentage
-  - Top 10 Leaderboard
-  - Play again or exit options
+### New Scoring System
+Points are calculated only for **correct answers**:
+- **Formula**: `Confidence Level (1-10) × 2 × Round Number`
+- **Round 1**: Confidence 5 = 5 × 2 × 1 = 10 points
+- **Round 6**: Confidence 5 = 5 × 2 × 6 = 60 points
+- **Round 12**: Confidence 10 = 10 × 2 × 12 = 240 points (maximum)
+- **Incorrect answers**: 0 points (no penalty)
 
-### Asset Management
-- Automatically scans `/assets` folder for images
-- Supports `.jpg` and `.png` formats
-- Automatic image scaling to fit screen without losing aspect ratio
-- Metadata stored in `database.json`
+### Rules Display
+Game rules are now displayed on the home screen before you play, so you understand the scoring system upfront.
 
-### User Interface
-- Clean dark-themed design (#1e1e1e background)
-- Color-coded buttons:
-  - Blue (#007bff) for "Real"
-  - Green (#00ff00) for "Bot"
-  - Red (#ff4444) for errors
-  - Green (#00aa00) for success
+### Random Image Selection
+The game randomly selects 12 images from your complete image set each time you play, ensuring variety!
 
-## How to Play
+## Getting Started
 
-1. **Start**: Enter your name and click "Start Game"
-2. **View Image**: An image will be displayed on screen
-3. **Evaluate**: Look at the image and decide if it's Real or Bot
-4. **Set Confidence**: Use the slider to set your confidence level (1.0x to 2.0x)
-5. **Submit**: Click either "REAL" or "BOT"
-6. **Feedback**: See instant feedback (correct/incorrect) and points earned
-7. **Repeat**: Continue until all images are shown
-8. **Results**: View your final score and compare on the leaderboard
+### Step 1: Upload Your Images
 
-## Scoring Examples
+1. **Run the main game**: `python main.py`
+2. Click the **"Upload Images"** button on the start screen
+3. Select the folder containing your 140 images
+4. Images will be copied to the `assets/` folder
 
-| Scenario | Points |
-|----------|--------|
-| Correct at 1.0x confidence in 15 seconds | 100 |
-| Correct at 2.0x confidence in 15 seconds | 200 |
-| Incorrect at 1.0x confidence | -50 |
-| Incorrect at 2.0x confidence | -100 |
-| 3rd correct in a streak (bonus) | +50 |
-| Correct after 45 seconds | ~75 |
-| Correct after 70 seconds | 0 |
+### Step 2: Label Your Images (Important!)
 
-## Setup Instructions
+Each image needs a label: **Real** or **Bot**
 
-### Requirements
-- Python 3.10 or higher
-- Windows, macOS, or Linux
+**Option A: Using the Label Manager GUI (Recommended)**
+```bash
+python image_label_manager.py
+```
+This opens an interactive interface where you can:
+- View each image
+- Click "Mark as REAL" or "Mark as BOT"
+- Navigate through all images
+- Auto-save your labels to `database.json`
 
-### Installation
+**Option B: Manual JSON Editing**
+Edit `database.json` and add labels for each image:
+```json
+[
+    {
+        "file_path": "assets/image1.jpg",
+        "label": "Real",
+        "difficulty": "Medium"
+    },
+    {
+        "file_path": "assets/image2.jpg",
+        "label": "Bot",
+        "difficulty": "Medium"
+    }
+]
+```
 
-1. **Clone or download the project**
-   ```bash
-   cd bot_or_not
-   ```
+### Step 3: Play the Game!
 
-2. **Install dependencies**
-   ```bash
-   pip install -r requirements.txt
-   ```
+1. Run: `python main.py`
+2. Enter your name
+3. **Read the rules** displayed on the screen
+4. Click "Start Game"
+5. Play through 12 rounds:
+   - View the image
+   - Adjust your confidence slider (1-10)
+   - Click "REAL" or "BOT"
+   - See instant feedback
+6. View your final score and leaderboard
 
-3. **Prepare assets** (Optional)
-   - Create an `assets` folder in the project directory
-   - Add `.jpg` or `.png` image files to the folder
-   - The game will automatically scan for images and use default metadata
+## Game Flow
 
-4. **Run the game**
-   ```bash
-   python main.py
-   ```
+```
+Home Screen (Rules + Name Entry)
+    ↓
+Round 1 Image Selection
+    ↓
+[12 Rounds of:]
+  - Display random image
+  - Set confidence level
+  - Make guess (Real/Bot)
+  - Instant feedback
+  - Points awarded for correct answers
+    ↓
+Final Score Screen
+    ↓
+Leaderboard Display
+```
 
-## Project Structure
+## File Structure
 
 ```
 bot_or_not/
-├── main.py              # Primary GUI and game loop
-├── database.json        # Image metadata (file path, label, difficulty)
-├── leaderboard.csv      # Auto-generated leaderboard (created after first game)
-├── requirements.txt     # Python dependencies
-├── README.md            # This file
-└── assets/              # Image folder (create with your images)
-    ├── image1.jpg
-    ├── image2.jpg
-    └── ...
+├── main.py                      # Main game application
+├── image_label_manager.py       # Tool to label your images
+├── database.json                # Image metadata and labels
+├── leaderboard.csv              # High scores
+├── assets/                      # Your uploaded images
+│   ├── image1.jpg
+│   ├── image2.jpg
+│   └── ... (up to 140 images)
+├── requirements.txt
+└── README.md
 ```
 
-## Configuration
+## Key Features
 
-### Adjusting Game Difficulty
-Edit `database.json` to change the difficulty levels:
-- `Easy`: Simple images to distinguish
-- `Medium`: Moderate challenge
-- `Hard`: Very similar AI and real images
+✅ **Easy Image Upload** - Drag and drop a folder of 140 images  
+✅ **Interactive Labeler** - GUI tool to assign Real/Bot labels  
+✅ **12-Round Games** - Perfect length for events or casual play  
+✅ **Higher Risk in Later Rounds** - Strategy matters as stakes increase  
+✅ **Random Selection** - Different 12 images each game  
+✅ **Dark Theme** - Easy on the eyes  
+✅ **Leaderboard** - Track top scores  
 
-### Customizing Scoring
-Edit the `ScoringSystem` class in `main.py`:
-```python
-self.base_correct = 100          # Points for correct answer
-self.base_incorrect = -50        # Points for incorrect answer
-self.streak_bonus = 50           # Bonus per streak
-self.streak_threshold = 3        # How many correct for bonus
+## Tips for Success
+
+1. **Start with lower confidence** if you're unsure
+2. **Increase confidence in later rounds** - they're worth more!
+3. **Save your best guesses for round 12** - it's worth up to 240 points
+4. **High accuracy is good** but confidence placement strategy matters more
+
+## Installation
+
+```bash
+pip install -r requirements.txt
 ```
-
-### Changing Cheat Detection Threshold
-Edit the constant in `main.py`:
-```python
-MIN_CLICK_INTERVAL = 0.5  # Minimum seconds between submissions
-```
-
-## Files Generated
-
-### leaderboard.csv
-Auto-generated after each game with format:
-```
-Name,Score
-Player1,1250
-Player2,980
-...
-```
-
-## Technical Details
-
-- **GUI Framework**: Tkinter (Python built-in)
-- **Image Handling**: Pillow (PIL)
-- **Data Format**: JSON for metadata, CSV for leaderboard
-- **Performance**: Lightweight, runs smoothly on any laptop (no GPU required)
-- **Image Scaling**: Maintains aspect ratio while fitting to screen
 
 ## Troubleshooting
 
-### No images appear
-- Check that the `assets` folder exists in the project directory
-- Ensure image files have `.jpg` or `.png` extensions
-- Verify image file paths are correct in `database.json`
+**Q: "Not enough images" error**  
+A: You need at least 12 images. Upload more images using the "Upload Images" button.
 
-### Images look stretched
-- Images are automatically scaled to 600x400 pixels
-- If they appear stretched, resize your source images to have similar aspect ratios
+**Q: Images aren't loading**  
+A: Make sure images are in the `assets/` folder and labeled in `database.json`.
 
-### Leaderboard doesn't save
-- Ensure the program has write permissions in the project directory
-- Check that `leaderboard.csv` is not read-only
+**Q: Can't see my uploaded images**  
+A: Run `image_label_manager.py` to verify images and add labels.
 
-## Game Loop Flow
+**Q: Database.json error**  
+A: Make sure `database.json` has valid JSON format. Use the label manager to fix it.
 
-```
-Start Screen
-    ↓
-[Enter Name]
-    ↓
-Game Screen (per image)
-    ├─ Display image
-    ├─ Set confidence
-    ├─ Choose Real/Bot
-    ├─ Validate (not too fast)
-    ├─ Calculate score
-    ├─ Show feedback
-    └─ Move to next
-    ↓
-End Screen
-    ├─ Final score
-    ├─ Accuracy %
-    ├─ Show leaderboard
-    └─ Play Again / Exit
-```
+**Q: How do I upload my 140 images?**  
+A: On the game start screen, click "Upload Images" and select the folder containing all your images. They'll be copied to the `assets` folder automatically.
 
-## Live Event Tips
+**Q: Do I have to label all 140 images?**  
+A: No, you only need to label 12 to start playing. Label more images to have more variety in future games.
 
-1. **Speed**: The speed multiplier creates urgency without being harsh
-2. **Confidence**: The slider is the "hook" - players love the risk/reward
-3. **Leaderboard**: Display the leaderboard on a screen to encourage competition
-4. **Replaying**: Players will try multiple times to beat the top score
+## Questions or Issues?
 
-## Future Enhancements
-
-- Multiplayer mode with real-time scoring
-- Sound effects and music
-- Different game modes (Time Attack, Survival, etc.)
-- Difficulty selection before starting
-- Screenshot feature for social sharing
-- More detailed statistics per round
-
-## License
-
-MIT License - Feel free to use and modify for your event.
-
-## Support
-
-For issues or questions, please check the error messages displayed in-game. Common issues are usually related to missing image files or incorrect paths in `database.json`.
+Review the game rules on the home screen or check this README for guidance!
